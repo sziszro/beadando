@@ -105,7 +105,7 @@ TomoritettAdat* betolt_archive(const char* fajlnev)
         int fejlec_blokkok_szama = 0;
         unsigned int fejlec_checksum = 0;
         int a = fscanf(fp, "HEADER: %d;CS:%u", &fejlec_blokkok_szama, &fejlec_checksum);
-        if (2 != a || fejlec_blokkok_szama <=0)
+        if (2 != a || fejlec_blokkok_szama <= 0)
         {
             fclose(fp);
             return NULL;
@@ -118,7 +118,7 @@ TomoritettAdat* betolt_archive(const char* fajlnev)
         }
         adat->blokkok_szama = fejlec_blokkok_szama;
         adat->blokkok = malloc(fejlec_blokkok_szama * sizeof(RleBlokk));
-        //RleBlokk* blokk = malloc(adat->blokkok_szama * sizeof(RleBlokk));
+
         if (NULL == adat->blokkok)
         {
             free(adat);
@@ -156,4 +156,32 @@ TomoritettAdat* betolt_archive(const char* fajlnev)
             return adat;
         }
     }
+}
+
+char* kitomorit(const TomoritettAdat* adat)
+{
+    int teljes_hossz = 0;
+    const RleBlokk* b = adat->blokkok;
+    for (int i = 0; i < adat->blokkok_szama; i++)
+    {
+        teljes_hossz += b->darabszam;
+        b++;
+    }
+    char* eredmeny = malloc(teljes_hossz + 1);
+    if (NULL == eredmeny)
+    {
+        return NULL;
+    }
+    char* p = eredmeny;
+    b = adat->blokkok;
+    for(int i = 0; i < adat->blokkok_szama; i++)
+    {
+        for(int j = 0; j < b->darabszam; j++)
+        {
+            *p++ = b->karakter;
+        }
+        b++;
+    }
+    *p = '\0';
+    return eredmeny;
 }

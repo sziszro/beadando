@@ -105,8 +105,21 @@ int main(int argc,char *argv[])
                     return 1;
                 }
 
-                printf("Sikeres betoltes! Blokkok: %d, Checksum: %u\n", betoltott->blokkok_szama, betoltott->checksum);
+                //printf("Sikeres betoltes! Blokkok: %d, Checksum: %u\n", betoltott->blokkok_szama, betoltott->checksum);
 
+                char*kitomoritett = kitomorit(betoltott);
+                if (NULL == kitomoritett)
+                {
+                    free(betoltott->blokkok);
+                    free(betoltott);
+                    free(adat->blokkok);
+                    free(adat);
+                    free(foglal);
+                    return 1;
+                }
+                //printf("%s\n",kitomoritett);
+
+                free(kitomoritett);
                 free(betoltott->blokkok);
                 free(betoltott);
                 free(adat->blokkok);
