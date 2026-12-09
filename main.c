@@ -95,10 +95,10 @@ int main(int argc,char *argv[])
                 strcat(arch_nev, ".archive");
 
                 TomoritettAdat* betoltott = betolt_archive(arch_nev);
-                free(arch_nev);
 
                 if (NULL == betoltott)
                 {
+                    free(arch_nev);
                     free(adat->blokkok);
                     free(adat);
                     free(foglal);
@@ -110,6 +110,7 @@ int main(int argc,char *argv[])
                 char*kitomoritett = kitomorit(betoltott);
                 if (NULL == kitomoritett)
                 {
+                    free(arch_nev);
                     free(betoltott->blokkok);
                     free(betoltott);
                     free(adat->blokkok);
@@ -119,12 +120,42 @@ int main(int argc,char *argv[])
                 }
                 //printf("%s\n",kitomoritett);
 
+                if (0 == strcmp(foglal, kitomoritett))
+                {
+                    printf("Sikeres visszatömörítés :)");
+                    FILE *fp = fopen(arch_nev,"r");
+                    if (NULL == fp)
+                    {
+                        free(arch_nev);
+                        free(kitomoritett);
+                        free(betoltott->blokkok);
+                        free(betoltott);
+                        free(adat->blokkok);
+                        free(adat);
+                        free(foglal);
+                        fprintf(stderr,"Can't open file\n");
+                        return 1;
+                    }
+                    else
+                    {
+                        fseek(fp,0,SEEK_END);
+                        double tom_rata = (ftell(fp)/(double)hossz) * 100;
+                        printf("%.2f%%\n",tom_rata);
+                        fclose(fp);
+                    }
+                }
+                else
+                {
+                    fprintf(stderr,"A ket szoveg nem egyezik");
+                }
+                free(arch_nev);
                 free(kitomoritett);
                 free(betoltott->blokkok);
                 free(betoltott);
                 free(adat->blokkok);
                 free(adat);
                 free(foglal);
+                return 0;
             }
         }
     }
