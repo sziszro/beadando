@@ -71,6 +71,7 @@ int main(int argc,char *argv[])
                 if (NULL == adat)
                 {
                     free(foglal);
+                    fprintf(stderr,"Couldn't compress file.\n");
                     return 1;
                 }
 
@@ -79,6 +80,7 @@ int main(int argc,char *argv[])
                     free(adat->blokkok);
                     free(adat);
                     free(foglal);
+                    fprintf(stderr,"Couldn't save file.\n");
                     return 1;
                 }
 
@@ -122,7 +124,7 @@ int main(int argc,char *argv[])
 
                 if (0 == strcmp(foglal, kitomoritett))
                 {
-                    printf("Sikeres visszatömörítés :)");
+                    printf("Sikeres visszatömörítés!\n");
                     FILE *fp = fopen(arch_nev,"r");
                     if (NULL == fp)
                     {
@@ -140,13 +142,13 @@ int main(int argc,char *argv[])
                     {
                         fseek(fp,0,SEEK_END);
                         double tom_rata = (ftell(fp)/(double)hossz) * 100;
-                        printf("%.2f%%\n",tom_rata);
+                        printf("Visszatömörítési ráta: %.2f%%\n",tom_rata);
                         fclose(fp);
                     }
                 }
                 else
                 {
-                    fprintf(stderr,"A ket szoveg nem egyezik");
+                    fprintf(stderr,"The 2 texts aren't matching.\n");
                 }
                 free(arch_nev);
                 free(kitomoritett);
